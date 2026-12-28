@@ -1,0 +1,911 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            rgba(2, 8, 23, 0.35),
+            rgba(2, 8, 23, 0.55)
+        ),
+        url("../images/background.jpg") center / cover no-repeat;
+
+    color: #e8eff8;
+    font-family: Georgia, serif;
+}
+
+#starCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.welcome {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+}
+
+.subtitle {
+    color: #b8c9df;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+h1 {
+    font-size: clamp(36px, 8vw, 64px);
+    font-weight: normal;
+    margin: 20px 0;
+    text-shadow: 0 0 25px #a9c8ff80;
+}
+
+.description {
+    color: #c4d0e0;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 35px;
+    padding: 15px 32px;
+    border: 1px solid #b8c9df;
+    border-radius: 30px;
+    background: #ffffff08;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    background: #ffffff20;
+    box-shadow: 0 0 25px #b8c9df50;
+}
+
+
+.swan-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(75vw, 520px);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    animation: swanFloat 5s ease-in-out infinite;
+}
+
+.swan-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter:
+        drop-shadow(0 0 15px #b8d5ff)
+        drop-shadow(0 0 35px #8bbaff);
+    animation: swanGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes swanFloat {
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -18px;
+    }
+}
+
+@keyframes swanGlow {
+    from {
+        filter: brightness(0.85)
+            drop-shadow(0 0 12px #b8d5ff);
+    }
+
+    to {
+        filter: brightness(1.3)
+            drop-shadow(0 0 35px #a5caff);
+    }
+}
+
+/* Текст остаётся поверх изображения */
+
+.welcome > *:not(.swan-container) {
+    position: relative;
+    z-index: 2;
+}
+
+.constellation-container {
+    position: absolute;
+    top: 8%;
+    right: 7%;
+    width: min(22vw, 180px);
+    z-index: 0;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+.constellation-container img {
+    width: 100%;
+    filter: drop-shadow(0 0 15px #8bbaff);
+}
+
+.welcome > *:not(.swan-container):not(.constellation-container) {
+    position: relative;
+    z-index: 2;
+}
+.welcome {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    text-shadow: 0 2px 12px #020817;
+}
+
+
+.story-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+}
+
+.story-scene.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scene-subtitle {
+    color: #b8c9df;
+    letter-spacing: 3px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.story-scene h2 {
+    max-width: 700px;
+    font-size: clamp(30px, 6vw, 48px);
+    font-weight: normal;
+    line-height: 1.3;
+    text-shadow: 0 0 25px #a9c8ff80;
+}
+
+.scene-text {
+    max-width: 550px;
+    color: #d3deed;
+    font-size: 19px;
+    line-height: 1.7;
+}
+
+.star-button {
+    margin-top: 35px;
+    width: 110px;
+    height: 110px;
+    border: none;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff40, #8bbaff10 65%, transparent);
+    color: #fff4c2;
+    font-size: 75px;
+    cursor: pointer;
+    animation: starPulse 2s ease-in-out infinite;
+}
+
+.star-button:hover {
+    transform: scale(1.15);
+}
+
+.star-symbol {
+    text-shadow:
+        0 0 15px #fff,
+        0 0 35px #a5caff,
+        0 0 60px #8bbaff;
+}
+
+@keyframes starPulse {
+    0%, 100% { filter: brightness(0.8); }
+    50% { filter: brightness(1.5); }
+}
+
+.hint {
+    color: #b8c9df;
+    font-size: 14px;
+}
+
+.achievement {
+    display: none;
+    max-width: 500px;
+    margin-top: 25px;
+    animation: appear 1.5s ease;
+}
+
+.achievement.visible {
+    display: block;
+}
+
+.achievement h3 {
+    color: #fff0bd;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.achievement p {
+    color: #d3deed;
+    line-height: 1.7;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.star-map {
+    position: relative;
+    width: min(90vw, 650px);
+    height: 300px;
+    margin: 35px auto;
+}
+
+.star-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.star-lines path {
+    fill: none;
+    stroke: #a9cfff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.65;
+    filter: drop-shadow(0 0 5px #8bbaff);
+}
+
+
+
+
+.map-star {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    z-index: 3;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #dceaff;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        #eaf4ff 0%,
+        #9fcaff 25%,
+        #527fbf55 55%,
+        transparent 75%
+    );
+    color: #dceaff;
+    font-size: 40px;
+    cursor: pointer;
+    text-shadow: 0 0 15px #fff, 0 0 30px #9dcaff;
+    box-shadow: 0 0 18px #9dcaff88;
+    transform: translate(-50%, -50%);
+    transition: all 0.8s ease;
+}
+
+.map-star.lit {
+    color: #fff5c4;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #fff0b0 35%,
+        #a5caff 65%,
+        transparent 80%
+    );
+    box-shadow:
+        0 0 25px #fff,
+        0 0 55px #a5caff,
+        0 0 85px #8bbaff;
+    animation: starPulse 2s ease-in-out infinite;
+}
+
+.star-map {
+    position: relative;
+    width: min(90vw, 650px);
+    height: 400px;
+    margin: 25px auto;
+}
+
+
+.map-star.lit {
+    color: #fff7ce;
+    background: radial-gradient(
+        circle,
+        #ffffff 0%,
+        #fff0b0 20%,
+        #a5caff 50%,
+        transparent 75%
+    );
+    box-shadow:
+        0 0 25px #fff,
+        0 0 55px #a5caff,
+        0 0 90px #8bbaff;
+    animation: starPulse 2s ease-in-out infinite;
+}
+
+.map-star.locked {
+    opacity: 0.25;
+    cursor: default;
+}
+
+
+
+.achievement {
+    display: none;
+    max-width: 540px;
+    margin: 15px auto;
+}
+
+.achievement.visible {
+    display: block;
+    animation: appear 1.5s ease;
+}
+
+.achievement h3 {
+    color: #fff0bd;
+    font-size: 25px;
+    font-weight: normal;
+}
+
+.achievement p {
+    color: #d3deed;
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+#finalMessage {
+    max-width: 540px;
+}
+
+/* Компактная композиция второй сцены */
+
+#scene2 {
+    padding: 18px 24px;
+    gap: 8px;
+}
+
+#scene2 .scene-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 4px;
+    margin: 0 0 8px;
+}
+
+#scene2 h2 {
+    max-width: 850px;
+    font-size: clamp(2rem, 3.2vw, 3.2rem);
+    line-height: 1.2;
+    margin: 8px 0 12px;
+}
+
+#scene2 .scene-text {
+    max-width: 760px;
+    font-size: clamp(1rem, 1.3vw, 1.25rem);
+    line-height: 1.5;
+    margin: 4px auto;
+}
+
+#scene2 .star-map {
+    width: min(86vw, 650px);
+    height: clamp(210px, 30vh, 280px);
+    margin: 8px auto;
+    flex-shrink: 0;
+}
+
+#scene2 .map-star {
+    width: 52px;
+    height: 52px;
+    font-size: 36px;
+}
+
+#scene2 .hint {
+    margin: 4px 0;
+    font-size: 1rem;
+}
+
+.map-star:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.map-star.current {
+    opacity: 1;
+    border-color: #fff4bd;
+    box-shadow:
+        0 0 20px #fff,
+        0 0 45px #a5caff,
+        0 0 70px #8bbaff;
+    animation: currentStarPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes currentStarPulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.16);
+    }
+}
+
+.map-star.lit {
+    opacity: 1;
+}
+
+
+.map-star:disabled:not(.lit) {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+
+.map-star.current {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    animation: currentStarPulse 1.8s ease-in-out infinite;
+}
+
+.map-star.lit {
+    opacity: 1;
+    pointer-events: none;
+}
+
+/* Появление звёздного лебедя */
+.final-swan {
+    display: block;
+    width: clamp(180px, 30vw, 320px);
+    max-height: 35vh;
+    object-fit: contain;
+    margin: 0 auto 20px;
+
+    opacity: 0;
+    transform: translateY(25px) scale(0.85);
+    filter: drop-shadow(0 0 15px rgba(190, 220, 255, 0.6));
+}
+
+#finalMessage.visible .final-swan {
+    animation: swanArrival 3s ease-out forwards;
+}
+
+@keyframes swanArrival {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.85);
+        filter: drop-shadow(0 0 0 rgba(190, 220, 255, 0));
+    }
+
+    60% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.05);
+        filter: drop-shadow(0 0 35px rgba(190, 220, 255, 0.9));
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: drop-shadow(0 0 20px rgba(190, 220, 255, 0.6));
+    }
+}
+
+/* Последняя глава */
+.final-closing {
+    display: none;
+    text-align: center;
+}
+
+.final-closing.visible {
+    display: block;
+    animation: closingAppear 2s ease forwards;
+}
+
+.final-feather {
+    display: block;
+    width: clamp(100px, 18vw, 180px);
+    max-height: 22vh;
+    object-fit: contain;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 0 18px rgba(205, 225, 255, 0.8));
+    animation: featherFloat 4s ease-in-out infinite;
+}
+
+.final-greeting {
+    margin-top: 24px;
+    font-size: 1.25em;
+    line-height: 1.8;
+}
+
+.gift-cue {
+    margin-top: 20px;
+    font-style: italic;
+    opacity: 0.85;
+}
+
+@keyframes closingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes featherFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Немного поднимаем содержимое карточки звезды */
+#achievement {
+    margin-top: -25px;
+}
+
+/* Финальная композиция со звёздным лебедем */
+#scene2.final-stage {
+    justify-content: center;
+    gap: 0;
+}
+
+/* Убираем элементы карты, чтобы освободить место */
+#scene2.final-stage > .scene-subtitle,
+#scene2.final-stage > h2,
+#scene2.final-stage > .scene-text,
+#scene2.final-stage > #starMap,
+#scene2.final-stage > #starHint {
+    display: none;
+}
+
+/* Финальная карточка */
+#scene2.final-stage > #finalMessage {
+    display: block;
+    width: min(90vw, 540px);
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+    margin: 0 auto;
+    padding: 12px 18px;
+}
+
+/* Лебедь компактнее */
+#scene2.final-stage .final-swan {
+    width: clamp(150px, 22vw, 230px);
+    max-height: 22vh;
+    margin: 0 auto 8px;
+}
+
+/* Заголовки и текст */
+#scene2.final-stage #finalMessage h3 {
+    margin: 8px 0 12px;
+}
+
+#scene2.final-stage #finalMessage p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+/* Кнопка сразу под текстом */
+#scene2.final-stage #nextChapterButton {
+    display: block;
+    margin: 14px auto 4px;
+    min-height: 48px;
+}
+
+/* Canvas для сборки лебедя */
+#swanCanvas {
+    display: none;
+
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* Canvas появляется только во время сборки */
+#scene2.final-stage.assembling #swanCanvas {
+    display: block;
+}
+
+/* Пока собирается лебедь, карточка ещё не показывается */
+#scene2.final-stage.assembling > #finalMessage {
+    display: none !important;
+}
+
+/* Готовое изображение после анимации */
+#scene2.final-stage #finalMessage.visible .final-swan {
+    animation: swanArrival 1.5s ease-out forwards;
+}
+
+/* ========================================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+======================================== */
+
+@media (max-width: 600px) {
+
+    /* Сцена становится прокручиваемой,
+       если содержимое не помещается */
+    .story-scene {
+        padding: 14px;
+    }
+
+    #scene2 {
+        justify-content: flex-start;
+        overflow-y: auto;
+        padding: 18px 14px 25px;
+        gap: 5px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Заголовки */
+    #scene2 .scene-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+        margin: 4px 0;
+    }
+
+    #scene2 h2 {
+        font-size: clamp(23px, 6vw, 30px);
+        line-height: 1.2;
+        margin: 6px 0;
+    }
+
+    /* Описание */
+    #scene2 .scene-text {
+        font-size: 15px;
+        line-height: 1.4;
+        margin: 4px auto;
+    }
+
+    /* Карта звёзд */
+    #scene2 .star-map {
+        width: 94vw;
+        height: clamp(170px, 25vh, 220px);
+        margin: 8px auto;
+        flex-shrink: 0;
+    }
+
+    /* Звёзды остаются удобными для нажатия */
+    #scene2 .map-star {
+        width: 44px;
+        height: 44px;
+        font-size: 30px;
+    }
+
+    /* Немного поднимаем нижнюю звезду,
+       чтобы она не обрезалась */
+    #scene2 .map-star[data-star="3"] {
+        top: 88%;
+    }
+
+    /* Подсказка */
+    #scene2 .hint {
+        font-size: 13px;
+        margin: 4px 0;
+    }
+
+    /* Истории звёзд */
+    #achievement {
+        width: 100%;
+        max-width: 480px;
+        padding: 4px 8px 12px;
+    }
+
+    #achievement h3 {
+        font-size: 21px;
+        margin: 8px 0;
+    }
+
+    #achievement p {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+    #achievement button {
+        margin: 12px auto;
+        padding: 12px 22px;
+        min-height: 48px;
+        font-size: 15px;
+    }
+
+    /* Финальная сцена */
+    #scene2.final-stage {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    #scene2.final-stage > #finalMessage {
+        width: 92vw;
+        max-width: 540px;
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        overflow-y: auto;
+        padding: 12px 14px;
+    }
+
+    #scene2.final-stage .final-swan {
+        width: clamp(140px, 45vw, 210px);
+        max-height: 22vh;
+        margin: 0 auto 8px;
+    }
+
+    #finalMessage h3 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    #finalMessage p {
+        font-size: 15px;
+        line-height: 1.45;
+    }
+
+    #finalMessage #nextChapterButton {
+        margin: 12px auto;
+        padding: 12px 22px;
+        min-height: 48px;
+    }
+
+    /* Серебряное перо */
+    #finalMessage .final-feather {
+        width: 115px;
+        max-height: 18vh;
+    }
+
+    /* Немного уменьшаем отступы финального текста */
+    #finalMessage .final-greeting {
+        margin-top: 16px;
+    }
+
+    #finalMessage .gift-cue {
+        margin-top: 12px;
+    }
+
+}
+
+/* ========================================
+   НЕВЫСОКИЕ ЭКРАНЫ И ТЕЛЕФОНЫ В ГОРИЗОНТАЛЬНОМ РЕЖИМЕ
+======================================== */
+
+@media (max-height: 700px) and (max-width: 900px) {
+
+    #scene2 {
+        padding-top: 8px;
+        padding-bottom: 12px;
+    }
+
+    #scene2 h2 {
+        font-size: clamp(21px, 4vw, 28px);
+        margin: 4px 0;
+    }
+
+    #scene2 .scene-text {
+        font-size: 14px;
+        line-height: 1.35;
+    }
+
+    #scene2 .star-map {
+        height: clamp(145px, 22vh, 180px);
+        margin: 5px auto;
+    }
+
+    #scene2.final-stage > #finalMessage {
+        max-height: calc(100vh - 16px);
+        max-height: calc(100dvh - 16px);
+    }
+
+    #scene2.final-stage .final-swan {
+        max-height: 18vh;
+    }
+
+}
+
+/* Вступление перед рождением лебедя */
+.assembly-intro {
+    display: none;
+
+    width: min(90vw, 540px);
+    margin: auto;
+    padding: 22px;
+
+    color: #e8eff8;
+    font-size: clamp(18px, 2.5vw, 24px);
+    line-height: 1.7;
+    text-align: center;
+
+    text-shadow: 0 0 18px rgba(184, 213, 255, 0.6);
+
+    position: relative;
+    z-index: 25;
+}
+
+#scene2.final-stage.preparing > #assemblyIntro.visible {
+    display: block;
+    animation: assemblyIntroAppear 1.2s ease both;
+}
+
+/* Скрываем карточку, пока показываем вступление */
+#scene2.final-stage.preparing > #finalMessage {
+    display: none !important;
+}
+
+#scene2.final-stage.preparing #swanCanvas {
+    display: none;
+}
+
+@keyframes assemblyIntroAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Более широкие карточки историй */
+#achievement {
+    width: min(92vw, 760px);
+    max-width: 760px;
+}
+
+/* На телефонах сохраняем удобную ширину */
+@media (max-width: 600px) {
+    #achievement {
+        width: 92vw;
+        max-width: 480px;
+    }
+}
+
+/* Кнопка перед появлением лебедя */
+.assembly-intro button {
+    display: block;
+    margin: 22px auto 0;
+    min-height: 48px;
+    padding: 13px 28px;
+    font-size: 16px;
+}
